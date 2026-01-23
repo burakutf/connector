@@ -16,7 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from apps.core.views import SchemaFieldsView, SyncCommitsView, PreviewCommitsView, SyncLogView, HomeView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', HomeView.as_view(), name='home'),
+    path('api/schema/<str:provider>/fields/', SchemaFieldsView.as_view(), name='schema-fields'),
+    path('api/sync/commits/', SyncCommitsView.as_view(), name='sync-commits'),
+    path('api/preview/commits/', PreviewCommitsView.as_view(), name='preview-commits'),
+    path('api/logs/', SyncLogView.as_view(), name='sync-logs'),
 ]
