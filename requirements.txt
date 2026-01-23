@@ -7,3 +7,4 @@ djangorestframework==3.16.1
 django-cors-headers
 gunicorn
 Pillow
+requests
