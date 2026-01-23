@@ -2,7 +2,8 @@
 
 A lightweight ETL (Extract, Transform, Load) demo application that syncs GitHub commits to JSON files. This is a **proof-of-concept** project designed to demonstrate a flexible data integration pipeline.
 
-![Screenshot](screenshot.png)
+<img width="1407" height="1085" alt="Screenshot 2026-01-23 at 11 54 20" src="https://github.com/user-attachments/assets/1380cf7c-2851-4c1b-84ca-37a364a36ed0" />
+
 
 ## ⚠️ Important Notes
 
