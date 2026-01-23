@@ -51,17 +51,9 @@ class SyncCommitsView(View):
             return JsonResponse({"error": "repo_name must be in 'owner/repo' format"}, status=400)
 
         selected_fields = data.get("fields")
-        since = data.get("since")
-        until = data.get("until")
-        branch = data.get("branch")
         only_new = data.get("only_new", True)
         exclude_ids = data.get("exclude_ids", [])
         token = data.get("token") or settings.GITHUB_TOKEN or None
-
-        if since:
-            since = datetime.fromisoformat(since)
-        if until:
-            until = datetime.fromisoformat(until)
 
         logger.info(f"Sync request for {repo_name} with {len(selected_fields or [])} fields")
         
@@ -70,9 +62,6 @@ class SyncCommitsView(View):
             result = pipeline.run(
                 repo_name=repo_name,
                 selected_fields=selected_fields,
-                since=since,
-                until=until,
-                branch=branch,
                 only_new=only_new,
                 exclude_ids=exclude_ids,
             )

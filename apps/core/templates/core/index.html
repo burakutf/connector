@@ -203,17 +203,6 @@
           <label>Repo name (owner/repo) *</label>
           <input id="repoName" placeholder="felixxm/drf-nested-routers" />
 
-          <div class="row">
-            <div>
-              <label>Since (optional)</label>
-              <input id="since" type="datetime-local" />
-            </div>
-            <div>
-              <label>Until (optional)</label>
-              <input id="until" type="datetime-local" />
-            </div>
-          </div>
-
           <label>Selected fields</label>
           <div id="fields" class="chips"></div>
           <div class="note">Required fields are automatically added</div>
@@ -301,15 +290,11 @@
 
       function getPayload() {
         const repoName = document.getElementById("repoName").value.trim();
-        const since = document.getElementById("since").value;
-        const until = document.getElementById("until").value;
         const onlyNew = document.getElementById("onlyNew").value === "true";
 
         return {
           repo_name: repoName,
           fields: Array.from(selectedFields),
-          since: since ? new Date(since).toISOString() : null,
-          until: until ? new Date(until).toISOString() : null,
           only_new: onlyNew,
         };
       }
@@ -321,14 +306,14 @@
           setError("Repo name is required");
           return;
         }
-        
+
         // Seçilen alanları URL parametresine ekle
         const fields = Array.from(selectedFields).join(",");
         let url = `/api/preview/commits/?repo_name=${encodeURIComponent(repoName)}`;
         if (fields) {
           url += `&fields=${encodeURIComponent(fields)}`;
         }
-        
+
         try {
           const res = await fetch(url);
           const data = await res.json();
